@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steady Investor Poster - TikTok connected</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; color: #1a1a1a; background: #fff; line-height: 1.5; }
+  code { display: block; word-break: break-all; background: #f3f3f3; padding: 12px; border-radius: 8px; font-size: 15px; }
+  .err { color: #b00020; }
+</style>
+</head>
+<body>
+<h1>Steady Investor Poster</h1>
+<div id="out">Reading the TikTok response...</div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var out = document.getElementById('out');
+  if (p.get('error')) {
+    out.innerHTML = '<p class="err">TikTok sign-in was not completed: ' +
+      (p.get('error_description') || p.get('error')).replace(/[<>&]/g, '') + '</p>';
+  } else if (p.get('code')) {
+    out.innerHTML = '<p>TikTok is connected. Copy this one-time code and send it to Claude in the project thread within 5 minutes. It expires quickly and only works once.</p><code></code>';
+    out.querySelector('code').textContent = p.get('code');
+  } else {
+    out.textContent = 'This page finishes the one-time TikTok sign-in for Steady Investor Poster. Nothing is stored here.';
+  }
+</script>
+</body>
+</html>
